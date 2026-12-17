@@ -5,236 +5,238 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MamuN Search</title>
-
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#f7f9fc;color:#202124;
+ font-family:Arial,"Noto Sans Bengali",sans-serif;
 }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #ffffff;
-  color: #202124;
+header{
+ padding:18px 20px;display:flex;justify-content:space-between;
+ align-items:center;background:white;border-bottom:1px solid #eee;
 }
-
-header {
-  text-align: center;
-  padding: 100px 15px 30px;
+.brand{font-size:22px;font-weight:bold;color:#1769e0}
+.tag{font-size:12px;color:#777}
+main{max-width:760px;margin:65px auto;padding:15px}
+.logo{text-align:center;font-size:42px;font-weight:bold;color:#1769e0}
+.subtitle{text-align:center;color:#666;margin:12px 0 28px}
+.searchbox{
+ display:flex;background:white;border:1px solid #ddd;
+ border-radius:30px;padding:7px;box-shadow:0 3px 15px #0000000b;
 }
-
-.logo {
-  font-size: 38px;
-  font-weight: bold;
-  color: #2678e8;
+input{
+ flex:1;min-width:0;border:0;outline:0;padding:12px;
+ font-size:16px;background:transparent;
 }
-
-.tagline {
-  color: #777;
-  margin-top: 10px;
+button{
+ border:0;background:#1769e0;color:white;padding:12px 20px;
+ border-radius:25px;font-size:15px;cursor:pointer;
 }
-
-.search-box {
-  max-width: 580px;
-  margin: 20px auto;
-  padding: 0 15px;
+.categories{
+ display:flex;justify-content:center;gap:9px;flex-wrap:wrap;
+ margin:22px 0;
 }
-
-input {
-  width: 100%;
-  padding: 16px;
-  border: 1px solid #ddd;
-  border-radius: 30px;
-  font-size: 16px;
-  outline: none;
+.categories button{
+ background:white;color:#444;border:1px solid #ddd;padding:9px 15px;
 }
-
-input:focus {
-  border-color: #2678e8;
-  box-shadow: 0 0 5px #b5d3ff;
+.categories button.active{background:#1769e0;color:white}
+#results{margin-top:30px}
+.answer{
+ background:#eaf2ff;border-left:4px solid #1769e0;
+ padding:17px;border-radius:10px;margin-bottom:20px;line-height:1.8;
 }
-
-button {
-  background: #2678e8;
-  color: white;
-  border: none;
-  padding: 13px 25px;
-  border-radius: 25px;
-  font-size: 15px;
-  margin: 15px 5px;
-  cursor: pointer;
+.result{
+ background:white;padding:16px;margin:12px 0;border-radius:10px;
+ border:1px solid #eee;
 }
-
-.categories {
-  text-align: center;
-  margin: 10px;
-}
-
-.categories span {
-  display: inline-block;
-  background: #f1f3f4;
-  padding: 9px 13px;
-  margin: 4px;
-  border-radius: 20px;
-  font-size: 13px;
-}
-
-#results {
-  max-width: 600px;
-  margin: 25px auto;
-  padding: 0 20px;
-}
-
-.result {
-  padding: 15px 0;
-  border-bottom: 1px solid #eee;
-}
-
-.result a {
-  color: #1769cc;
-  font-size: 18px;
-  text-decoration: none;
-}
-
-.result p {
-  color: #555;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-footer {
-  text-align: center;
-  margin-top: 100px;
-  padding: 20px;
-  color: #888;
-  font-size: 13px;
+.result h3{margin:0 0 8px;color:#1769e0;font-size:18px}
+.result p{color:#555;line-height:1.6;margin:7px 0}
+.result a{color:#16834a;text-decoration:none}
+.small{font-size:12px;color:#888}
+footer{text-align:center;color:#888;padding:35px 10px;font-size:13px}
+@media(max-width:500px){
+ main{margin:35px auto}
+ .logo{font-size:34px}
+ .searchbox{border-radius:16px}
+ .searchbox button{padding:10px 13px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">MamuN Search</div>
-  <div class="tagline">
-    Search Bangladesh. Discover More.
-  </div>
+ <div class="brand">MamuN Search</div>
+ <div class="tag">Search the world</div>
 </header>
 
-<div class="search-box">
-  <input
-    type="search"
-    id="searchInput"
-    placeholder="বাংলা অথবা English-এ সার্চ করুন..."
-    onkeydown="if(event.key==='Enter') search()"
-  >
+<main>
+ <div class="logo">MamuN Search</div>
+ <div class="subtitle">আপনার প্রশ্নের উত্তর খুঁজুন</div>
 
-  <center>
-    <button onclick="search()">Search</button>
-    <button onclick="showAll()">Explore</button>
-  </center>
-</div>
+ <div class="searchbox">
+  <input id="query" type="search"
+   placeholder="কী জানতে চান? / Search here..."
+   onkeydown="if(event.key==='Enter') searchNow()">
+  <button onclick="searchNow()">Search</button>
+ </div>
 
-<div class="categories">
-  <span>🌐 Web</span>
-  <span>📰 News</span>
-  <span>💼 Jobs</span>
-  <span>🏢 Business</span>
-  <span>🛍️ Products</span>
-</div>
+ <div class="categories">
+  <button class="active" onclick="chooseCategory('সব',this)">সব</button>
+  <button onclick="chooseCategory('শিক্ষা',this)">শিক্ষা</button>
+  <button onclick="chooseCategory('চাকরি',this)">চাকরি</button>
+  <button onclick="chooseCategory('খেলা',this)">খেলা</button>
+  <button onclick="chooseCategory('ব্যবসা',this)">ব্যবসা</button>
+ </div>
 
-<div id="results"></div>
+ <div id="results"></div>
+</main>
 
 <footer>
-  © 2026 MamuN Search
-  <br><br>
-  A Bangladesh Search Project
+ MamuN Search © 2026<br>
+ A search project from Bangladesh
 </footer>
 
 <script>
+let category = "সব";
 
-const websites = [
-  {
-    title: "বাংলাদেশ জাতীয় তথ্য বাতায়ন",
-    url: "https://bangladesh.gov.bd/",
-    description: "বাংলাদেশ সরকারের বিভিন্ন তথ্য ও সরকারি সেবা।"
-  },
-  {
-    title: "বাংলাদেশ কারিগরি শিক্ষা বোর্ড",
-    url: "https://bteb.gov.bd/",
-    description: "কারিগরি শিক্ষা ও শিক্ষাসংক্রান্ত তথ্য।"
-  },
-  {
-    title: "বাংলাদেশ সরকারি কর্ম কমিশন",
-    url: "https://bpsc.gov.bd/",
-    description: "সরকারি চাকরি ও নিয়োগসংক্রান্ত তথ্য।"
-  },
-  {
-    title: "বাংলাদেশ উন্মুক্ত বিশ্ববিদ্যালয়",
-    url: "https://bou.ac.bd/",
-    description: "শিক্ষা ও বিভিন্ন একাডেমিক তথ্য।"
-  },
-  {
-    title: "বাংলাদেশ ব্যাংক",
-    url: "https://www.bb.org.bd/",
-    description: "বাংলাদেশ ব্যাংকের তথ্য ও সেবা।"
-  }
+const sites = [
+ {
+  title:"বাংলাদেশ জাতীয় তথ্য বাতায়ন",
+  category:"শিক্ষা",
+  description:"বাংলাদেশ সরকারের বিভিন্ন তথ্য ও সেবা।",
+  url:"https://bangladesh.gov.bd/"
+ },
+ {
+  title:"বাংলাদেশ কারিগরি শিক্ষা বোর্ড",
+  category:"শিক্ষা",
+  description:"ডিপ্লোমা, কারিগরি শিক্ষা ও পরীক্ষার তথ্য।",
+  url:"https://bteb.gov.bd/"
+ },
+ {
+  title:"বাংলাদেশ সরকারি কর্ম কমিশন",
+  category:"চাকরি",
+  description:"সরকারি চাকরি, বিসিএস ও নিয়োগ বিজ্ঞপ্তি।",
+  url:"https://bpsc.gov.bd/"
+ },
+ {
+  title:"বাংলাদেশ ব্যাংক",
+  category:"ব্যবসা",
+  description:"বাংলাদেশের কেন্দ্রীয় ব্যাংক ও আর্থিক তথ্য।",
+  url:"https://www.bb.org.bd/"
+ },
+ {
+  title:"বাংলাদেশ উন্মুক্ত বিশ্ববিদ্যালয়",
+  category:"শিক্ষা",
+  description:"দূরশিক্ষা ও বিভিন্ন শিক্ষাক্রমের তথ্য।",
+  url:"https://bou.ac.bd/"
+ },
+ {
+  title:"Real Madrid Official Website",
+  category:"খেলা",
+  description:"Real Madrid দলের খবর, খেলোয়াড় ও ম্যাচের তথ্য।",
+  url:"https://www.realmadrid.com/"
+ },
+ {
+  title:"FC Barcelona Official Website",
+  category:"খেলা",
+  description:"Barcelona দলের খবর, খেলোয়াড় ও ম্যাচের তথ্য।",
+  url:"https://www.fcbarcelona.com/"
+ }
 ];
 
-function search() {
-  const query = document
-    .getElementById("searchInput")
-    .value.trim().toLowerCase();
+function answerQuestion(q){
+ let text = q.toLowerCase();
 
-  const results = document.getElementById("results");
+ if(
+  text.includes("রাজধানী") ||
+  text.includes("capital") ||
+  text.includes("dhaka")
+ ){
+  return "বাংলাদেশের রাজধানী ঢাকা (Dhaka)। ঢাকা বাংলাদেশের প্রধান প্রশাসনিক, অর্থনৈতিক ও সাংস্কৃতিক কেন্দ্র।";
+ }
 
-  if (!query) {
-    results.innerHTML = "<p>অনুগ্রহ করে কিছু লিখে সার্চ করুন।</p>";
-    return;
-  }
+ if(
+  text.includes("real madrid") ||
+  text.includes("রিয়াল মাদ্রিদ") ||
+  text.includes("বার্সেলোনা") ||
+  text.includes("barcelona") ||
+  text.includes("barsalona")
+ ){
+  return "আপনি সম্ভবত Real Madrid বনাম FC Barcelona ম্যাচ সম্পর্কে জানতে চাচ্ছেন। দুইটি দলই স্পেনের বিখ্যাত ফুটবল ক্লাব। এখানে তাদের অফিসিয়াল ওয়েবসাইটের লিংক দেওয়া হয়েছে। লাইভ স্কোর বা ম্যাচের ফলাফল এখনো এই ডেমোতে যুক্ত করা হয়নি।";
+ }
 
-  const found = websites.filter(site =>
-    (site.title + " " + site.description)
-    .toLowerCase()
-    .includes(query)
+ if(text.includes("বাংলাদেশ") && text.includes("দেশ")){
+  return "বাংলাদেশ দক্ষিণ এশিয়ার একটি স্বাধীন দেশ। এর রাজধানী ঢাকা।";
+ }
+
+ return "";
+}
+
+function showResults(items, answer){
+ let output = "";
+
+ if(answer){
+  output += '<div class="answer"><b>সরাসরি উত্তর</b><br>'+answer+'</div>';
+ }
+
+ if(items.length){
+  items.forEach(item=>{
+   output += `
+    <div class="result">
+     <h3>${item.title}</h3>
+     <p>${item.description}</p>
+     <div class="small">বিভাগ: ${item.category}</div>
+     <a href="${item.url}" target="_blank" rel="noopener">ওয়েবসাইট খুলুন ↗</a>
+    </div>`;
+  });
+ }
+
+ if(!answer && !items.length){
+  output = '<div class="answer">দুঃখিত! এই প্রশ্নের উত্তর আমাদের বর্তমান ডেমোতে পাওয়া যায়নি। আরও তথ্য যুক্ত করার কাজ চলছে।</div>';
+ }
+
+ document.getElementById("results").innerHTML = output;
+}
+
+function searchNow(){
+ let q = document.getElementById("query").value.trim();
+
+ if(!q){
+  document.getElementById("results").innerHTML =
+   '<div class="answer">অনুগ্রহ করে কিছু লিখে সার্চ করুন।</div>';
+  return;
+ }
+
+ let answer = answerQuestion(q);
+ let words = q.toLowerCase().split(/\s+/);
+
+ let items = sites.filter(item=>{
+  let text = (item.title+" "+item.description+" "+item.category).toLowerCase();
+  let match = words.some(word=>word.length>1 && text.includes(word));
+  return match && (category==="সব" || item.category===category);
+ });
+
+ showResults(items,answer);
+}
+
+function chooseCategory(value,button){
+ category = value;
+ document.querySelectorAll(".categories button").forEach(b=>{
+  b.classList.remove("active");
+ });
+ button.classList.add("active");
+
+ if(document.getElementById("query").value.trim()){
+  searchNow();
+ }else{
+  showResults(
+   category==="সব" ? sites : sites.filter(s=>s.category===category),
+   ""
   );
-
-  if (found.length === 0) {
-    results.innerHTML =
-      "<p>দুঃখিত! Demo-তে কোনো ফলাফল পাওয়া যায়নি।</p>";
-    return;
-  }
-
-  results.innerHTML = "<h3>Search Results</h3>";
-
-  found.forEach(site => {
-    results.innerHTML += `
-      <div class="result">
-        <a href="${site.url}" target="_blank" rel="noopener">
-          ${site.title}
-        </a>
-        <p>${site.description}</p>
-      </div>
-    `;
-  });
+ }
 }
 
-function showAll() {
-  document.getElementById("searchInput").value = "";
-  document.getElementById("results").innerHTML = "";
-  websites.forEach(site => {
-    document.getElementById("results").innerHTML += `
-      <div class="result">
-        <a href="${site.url}" target="_blank" rel="noopener">
-          ${site.title}
-        </a>
-        <p>${site.description}</p>
-      </div>
-    `;
-  });
-}
-
+showResults(sites,"");
 </script>
-
 </body>
 </html>
