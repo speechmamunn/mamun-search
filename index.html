@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MamuN Search</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #ffffff;
+  color: #202124;
+}
+
+header {
+  text-align: center;
+  padding: 100px 15px 30px;
+}
+
+.logo {
+  font-size: 38px;
+  font-weight: bold;
+  color: #2678e8;
+}
+
+.tagline {
+  color: #777;
+  margin-top: 10px;
+}
+
+.search-box {
+  max-width: 580px;
+  margin: 20px auto;
+  padding: 0 15px;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: 30px;
+  font-size: 16px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #2678e8;
+  box-shadow: 0 0 5px #b5d3ff;
+}
+
+button {
+  background: #2678e8;
+  color: white;
+  border: none;
+  padding: 13px 25px;
+  border-radius: 25px;
+  font-size: 15px;
+  margin: 15px 5px;
+  cursor: pointer;
+}
+
+.categories {
+  text-align: center;
+  margin: 10px;
+}
+
+.categories span {
+  display: inline-block;
+  background: #f1f3f4;
+  padding: 9px 13px;
+  margin: 4px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+#results {
+  max-width: 600px;
+  margin: 25px auto;
+  padding: 0 20px;
+}
+
+.result {
+  padding: 15px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.result a {
+  color: #1769cc;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+.result p {
+  color: #555;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  margin-top: 100px;
+  padding: 20px;
+  color: #888;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MamuN Search</div>
+  <div class="tagline">
+    Search Bangladesh. Discover More.
+  </div>
+</header>
+
+<div class="search-box">
+  <input
+    type="search"
+    id="searchInput"
+    placeholder="বাংলা অথবা English-এ সার্চ করুন..."
+    onkeydown="if(event.key==='Enter') search()"
+  >
+
+  <center>
+    <button onclick="search()">Search</button>
+    <button onclick="showAll()">Explore</button>
+  </center>
+</div>
+
+<div class="categories">
+  <span>🌐 Web</span>
+  <span>📰 News</span>
+  <span>💼 Jobs</span>
+  <span>🏢 Business</span>
+  <span>🛍️ Products</span>
+</div>
+
+<div id="results"></div>
+
+<footer>
+  © 2026 MamuN Search
+  <br><br>
+  A Bangladesh Search Project
+</footer>
+
+<script>
+
+const websites = [
+  {
+    title: "বাংলাদেশ জাতীয় তথ্য বাতায়ন",
+    url: "https://bangladesh.gov.bd/",
+    description: "বাংলাদেশ সরকারের বিভিন্ন তথ্য ও সরকারি সেবা।"
+  },
+  {
+    title: "বাংলাদেশ কারিগরি শিক্ষা বোর্ড",
+    url: "https://bteb.gov.bd/",
+    description: "কারিগরি শিক্ষা ও শিক্ষাসংক্রান্ত তথ্য।"
+  },
+  {
+    title: "বাংলাদেশ সরকারি কর্ম কমিশন",
+    url: "https://bpsc.gov.bd/",
+    description: "সরকারি চাকরি ও নিয়োগসংক্রান্ত তথ্য।"
+  },
+  {
+    title: "বাংলাদেশ উন্মুক্ত বিশ্ববিদ্যালয়",
+    url: "https://bou.ac.bd/",
+    description: "শিক্ষা ও বিভিন্ন একাডেমিক তথ্য।"
+  },
+  {
+    title: "বাংলাদেশ ব্যাংক",
+    url: "https://www.bb.org.bd/",
+    description: "বাংলাদেশ ব্যাংকের তথ্য ও সেবা।"
+  }
+];
+
+function search() {
+  const query = document
+    .getElementById("searchInput")
+    .value.trim().toLowerCase();
+
+  const results = document.getElementById("results");
+
+  if (!query) {
+    results.innerHTML = "<p>অনুগ্রহ করে কিছু লিখে সার্চ করুন।</p>";
+    return;
+  }
+
+  const found = websites.filter(site =>
+    (site.title + " " + site.description)
+    .toLowerCase()
+    .includes(query)
+  );
+
+  if (found.length === 0) {
+    results.innerHTML =
+      "<p>দুঃখিত! Demo-তে কোনো ফলাফল পাওয়া যায়নি।</p>";
+    return;
+  }
+
+  results.innerHTML = "<h3>Search Results</h3>";
+
+  found.forEach(site => {
+    results.innerHTML += `
+      <div class="result">
+        <a href="${site.url}" target="_blank" rel="noopener">
+          ${site.title}
+        </a>
+        <p>${site.description}</p>
+      </div>
+    `;
+  });
+}
+
+function showAll() {
+  document.getElementById("searchInput").value = "";
+  document.getElementById("results").innerHTML = "";
+  websites.forEach(site => {
+    document.getElementById("results").innerHTML += `
+      <div class="result">
+        <a href="${site.url}" target="_blank" rel="noopener">
+          ${site.title}
+        </a>
+        <p>${site.description}</p>
+      </div>
+    `;
+  });
+}
+
+</script>
+
+</body>
+</html>
