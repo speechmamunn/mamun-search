@@ -4,239 +4,256 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MamuN Search</title>
+<meta name="theme-color" content="#101827">
+<title>MamuN Search - Search Everything</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#f7f9fc;color:#202124;
+ margin:0;background:#0b1220;color:#f1f5f9;
  font-family:Arial,"Noto Sans Bengali",sans-serif;
+ min-height:100vh
 }
 header{
- padding:18px 20px;display:flex;justify-content:space-between;
- align-items:center;background:white;border-bottom:1px solid #eee;
+ padding:20px;text-align:center;
+ border-bottom:1px solid #263449
 }
-.brand{font-size:22px;font-weight:bold;color:#1769e0}
-.tag{font-size:12px;color:#777}
-main{max-width:760px;margin:65px auto;padding:15px}
-.logo{text-align:center;font-size:42px;font-weight:bold;color:#1769e0}
-.subtitle{text-align:center;color:#666;margin:12px 0 28px}
+.logo{font-size:35px;font-weight:bold;color:#38bdf8}
+.logo span{color:#fff}
+.tagline{color:#94a3b8;font-size:14px;margin-top:7px}
+main{max-width:850px;margin:65px auto;padding:18px}
+h1{text-align:center;font-size:30px;margin-bottom:12px}
+.subtitle{text-align:center;color:#94a3b8;margin-bottom:30px}
 .searchbox{
- display:flex;background:white;border:1px solid #ddd;
- border-radius:30px;padding:7px;box-shadow:0 3px 15px #0000000b;
+ display:flex;background:#fff;border-radius:15px;
+ padding:6px;gap:5px;box-shadow:0 8px 35px #0005
 }
-input{
- flex:1;min-width:0;border:0;outline:0;padding:12px;
- font-size:16px;background:transparent;
+.searchbox input{
+ flex:1;min-width:0;border:0;outline:0;
+ padding:15px;font-size:16px;color:#111
 }
-button{
- border:0;background:#1769e0;color:white;padding:12px 20px;
- border-radius:25px;font-size:15px;cursor:pointer;
+.searchbox button{
+ border:0;border-radius:11px;background:#0284c7;
+ color:white;padding:0 23px;font-size:16px;
+ font-weight:bold;cursor:pointer
 }
+.searchbox button:disabled{opacity:.6}
 .categories{
- display:flex;justify-content:center;gap:9px;flex-wrap:wrap;
- margin:22px 0;
+ display:flex;justify-content:center;flex-wrap:wrap;
+ gap:9px;margin:20px 0 35px
 }
 .categories button{
- background:white;color:#444;border:1px solid #ddd;padding:9px 15px;
+ background:#172438;border:1px solid #334155;
+ color:#cbd5e1;padding:9px 15px;border-radius:20px;
+ cursor:pointer
 }
-.categories button.active{background:#1769e0;color:white}
-#results{margin-top:30px}
-.answer{
- background:#eaf2ff;border-left:4px solid #1769e0;
- padding:17px;border-radius:10px;margin-bottom:20px;line-height:1.8;
+.categories button.active{
+ background:#075985;color:white;border-color:#0284c7
 }
-.result{
- background:white;padding:16px;margin:12px 0;border-radius:10px;
- border:1px solid #eee;
+#results{margin-top:25px}
+.card{
+ background:#142033;border:1px solid #26364d;
+ border-radius:14px;padding:19px;margin-bottom:16px;
+ line-height:1.7;overflow-wrap:anywhere
 }
-.result h3{margin:0 0 8px;color:#1769e0;font-size:18px}
-.result p{color:#555;line-height:1.6;margin:7px 0}
-.result a{color:#16834a;text-decoration:none}
-.small{font-size:12px;color:#888}
-footer{text-align:center;color:#888;padding:35px 10px;font-size:13px}
-@media(max-width:500px){
- main{margin:35px auto}
- .logo{font-size:34px}
- .searchbox{border-radius:16px}
- .searchbox button{padding:10px 13px}
+.card h2{font-size:19px;margin:0 0 12px;color:#38bdf8}
+.answer{white-space:pre-wrap;color:#e2e8f0}
+.result{padding:15px 0;border-bottom:1px solid #334155}
+.result:last-child{border:0}
+.result a{color:#38bdf8;text-decoration:none;font-weight:bold}
+.result p{color:#cbd5e1;margin:6px 0}
+.small{font-size:12px;color:#94a3b8}
+.status{text-align:center;color:#94a3b8;padding:18px}
+footer{text-align:center;color:#64748b;padding:30px 15px;font-size:13px}
+@media(max-width:550px){
+ main{margin:35px auto;padding:14px}
+ h1{font-size:25px}
+ .logo{font-size:30px}
+ .searchbox button{padding:0 15px}
 }
 </style>
 </head>
 <body>
 
 <header>
- <div class="brand">MamuN Search</div>
- <div class="tag">Search the world</div>
+ <div class="logo">MamuN<span> Search</span></div>
+ <div class="tagline">Search the World • Discover Knowledge</div>
 </header>
 
 <main>
- <div class="logo">MamuN Search</div>
- <div class="subtitle">আপনার প্রশ্নের উত্তর খুঁজুন</div>
+ <h1>আপনি কী জানতে চান?</h1>
+ <p class="subtitle">প্রশ্ন করুন, খুঁজুন, নতুন কিছু জানুন।</p>
 
- <div class="searchbox">
+ <form class="searchbox" id="searchForm">
   <input id="query" type="search"
-   placeholder="কী জানতে চান? / Search here..."
-   onkeydown="if(event.key==='Enter') searchNow()">
-  <button onclick="searchNow()">Search</button>
- </div>
+   placeholder="এখানে প্রশ্ন বা বিষয় লিখুন..."
+   autocomplete="off" required>
+  <button id="searchBtn" type="submit">Search</button>
+ </form>
 
  <div class="categories">
-  <button class="active" onclick="chooseCategory('সব',this)">সব</button>
-  <button onclick="chooseCategory('শিক্ষা',this)">শিক্ষা</button>
-  <button onclick="chooseCategory('চাকরি',this)">চাকরি</button>
-  <button onclick="chooseCategory('খেলা',this)">খেলা</button>
-  <button onclick="chooseCategory('ব্যবসা',this)">ব্যবসা</button>
+  <button class="active" data-lang="auto">সব</button>
+  <button data-lang="bn">বাংলা</button>
+  <button data-lang="en">English</button>
  </div>
 
- <div id="results"></div>
+ <div id="results">
+  <div class="status">
+   MamuN Search-এ আপনাকে স্বাগতম!
+   <br>আপনার প্রথম প্রশ্নটি লিখে সার্চ করুন।
+  </div>
+ </div>
 </main>
 
 <footer>
- MamuN Search © 2026<br>
- A search project from Bangladesh
+ © 2026 MamuN Search. Built with ambition from Bangladesh.
 </footer>
 
 <script>
-let category = "সব";
+const API_URL =
+ "https://mamun-search-api.speechmamunn.workers.dev";
 
-const sites = [
- {
-  title:"বাংলাদেশ জাতীয় তথ্য বাতায়ন",
-  category:"শিক্ষা",
-  description:"বাংলাদেশ সরকারের বিভিন্ন তথ্য ও সেবা।",
-  url:"https://bangladesh.gov.bd/"
- },
- {
-  title:"বাংলাদেশ কারিগরি শিক্ষা বোর্ড",
-  category:"শিক্ষা",
-  description:"ডিপ্লোমা, কারিগরি শিক্ষা ও পরীক্ষার তথ্য।",
-  url:"https://bteb.gov.bd/"
- },
- {
-  title:"বাংলাদেশ সরকারি কর্ম কমিশন",
-  category:"চাকরি",
-  description:"সরকারি চাকরি, বিসিএস ও নিয়োগ বিজ্ঞপ্তি।",
-  url:"https://bpsc.gov.bd/"
- },
- {
-  title:"বাংলাদেশ ব্যাংক",
-  category:"ব্যবসা",
-  description:"বাংলাদেশের কেন্দ্রীয় ব্যাংক ও আর্থিক তথ্য।",
-  url:"https://www.bb.org.bd/"
- },
- {
-  title:"বাংলাদেশ উন্মুক্ত বিশ্ববিদ্যালয়",
-  category:"শিক্ষা",
-  description:"দূরশিক্ষা ও বিভিন্ন শিক্ষাক্রমের তথ্য।",
-  url:"https://bou.ac.bd/"
- },
- {
-  title:"Real Madrid Official Website",
-  category:"খেলা",
-  description:"Real Madrid দলের খবর, খেলোয়াড় ও ম্যাচের তথ্য।",
-  url:"https://www.realmadrid.com/"
- },
- {
-  title:"FC Barcelona Official Website",
-  category:"খেলা",
-  description:"Barcelona দলের খবর, খেলোয়াড় ও ম্যাচের তথ্য।",
-  url:"https://www.fcbarcelona.com/"
- }
-];
+const queryInput = document.getElementById("query");
+const results = document.getElementById("results");
+const searchBtn = document.getElementById("searchBtn");
 
-function answerQuestion(q){
- let text = q.toLowerCase();
+let selectedLang = "auto";
 
- if(
-  text.includes("রাজধানী") ||
-  text.includes("capital") ||
-  text.includes("dhaka")
- ){
-  return "বাংলাদেশের রাজধানী ঢাকা (Dhaka)। ঢাকা বাংলাদেশের প্রধান প্রশাসনিক, অর্থনৈতিক ও সাংস্কৃতিক কেন্দ্র।";
- }
+document.querySelectorAll(".categories button").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".categories button")
+   .forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  selectedLang = button.dataset.lang;
+ });
+});
 
- if(
-  text.includes("real madrid") ||
-  text.includes("রিয়াল মাদ্রিদ") ||
-  text.includes("বার্সেলোনা") ||
-  text.includes("barcelona") ||
-  text.includes("barsalona")
- ){
-  return "আপনি সম্ভবত Real Madrid বনাম FC Barcelona ম্যাচ সম্পর্কে জানতে চাচ্ছেন। দুইটি দলই স্পেনের বিখ্যাত ফুটবল ক্লাব। এখানে তাদের অফিসিয়াল ওয়েবসাইটের লিংক দেওয়া হয়েছে। লাইভ স্কোর বা ম্যাচের ফলাফল এখনো এই ডেমোতে যুক্ত করা হয়নি।";
- }
-
- if(text.includes("বাংলাদেশ") && text.includes("দেশ")){
-  return "বাংলাদেশ দক্ষিণ এশিয়ার একটি স্বাধীন দেশ। এর রাজধানী ঢাকা।";
- }
-
- return "";
+function escapeHTML(text){
+ return String(text).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ })[c]);
 }
 
-function showResults(items, answer){
- let output = "";
-
- if(answer){
-  output += '<div class="answer"><b>সরাসরি উত্তর</b><br>'+answer+'</div>';
- }
-
- if(items.length){
-  items.forEach(item=>{
-   output += `
-    <div class="result">
-     <h3>${item.title}</h3>
-     <p>${item.description}</p>
-     <div class="small">বিভাগ: ${item.category}</div>
-     <a href="${item.url}" target="_blank" rel="noopener">ওয়েবসাইট খুলুন ↗</a>
-    </div>`;
-  });
- }
-
- if(!answer && !items.length){
-  output = '<div class="answer">দুঃখিত! এই প্রশ্নের উত্তর আমাদের বর্তমান ডেমোতে পাওয়া যায়নি। আরও তথ্য যুক্ত করার কাজ চলছে।</div>';
- }
-
- document.getElementById("results").innerHTML = output;
+function detectLanguage(text){
+ return /[\u0980-\u09FF]/.test(text) ? "bn" : "en";
 }
 
-function searchNow(){
- let q = document.getElementById("query").value.trim();
-
- if(!q){
-  document.getElementById("results").innerHTML =
-   '<div class="answer">অনুগ্রহ করে কিছু লিখে সার্চ করুন।</div>';
-  return;
- }
-
- let answer = answerQuestion(q);
- let words = q.toLowerCase().split(/\s+/);
-
- let items = sites.filter(item=>{
-  let text = (item.title+" "+item.description+" "+item.category).toLowerCase();
-  let match = words.some(word=>word.length>1 && text.includes(word));
-  return match && (category==="সব" || item.category===category);
+async function getAIAnswer(question){
+ const response = await fetch(API_URL,{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({question})
  });
 
- showResults(items,answer);
+ const data = await response.json();
+
+ if(!response.ok || !data.success){
+  throw new Error(data.error || "AI service error");
+ }
+
+ return data.answer;
 }
 
-function chooseCategory(value,button){
- category = value;
- document.querySelectorAll(".categories button").forEach(b=>{
-  b.classList.remove("active");
- });
- button.classList.add("active");
+async function getWebResults(question,lang){
+ const url = new URL(
+  `https://${lang}.wikipedia.org/w/api.php`
+ );
 
- if(document.getElementById("query").value.trim()){
-  searchNow();
+ url.search = new URLSearchParams({
+  action:"query",
+  list:"search",
+  srsearch:question,
+  format:"json",
+  origin:"*",
+  utf8:"1",
+  srlimit:"6"
+ });
+
+ const response = await fetch(url);
+ if(!response.ok) throw new Error("Search unavailable");
+
+ const data = await response.json();
+ return (data.query?.search || []).map(item=>({
+  title:item.title,
+  description:item.snippet.replace(/<[^>]*>/g,""),
+  url:`https://${lang}.wikipedia.org/wiki/${encodeURIComponent(item.title.replace(/ /g,"_"))}`
+ }));
+}
+
+function showAnswer(answer){
+ return `
+  <div class="card">
+   <h2>✦ MamuN AI উত্তর</h2>
+   <div class="answer">${escapeHTML(answer)}</div>
+  </div>`;
+}
+
+function showWebResults(items){
+ if(!items.length){
+  return `<div class="card">
+   <h2>ওয়েব সার্চ</h2>
+   <p>এই বিষয়ে Wikipedia-তে কোনো ফলাফল পাওয়া যায়নি।</p>
+  </div>`;
+ }
+
+ return `<div class="card">
+  <h2>🌐 ওয়েব সার্চ ফলাফল</h2>
+  ${items.map(item=>`
+   <div class="result">
+    <a href="${escapeHTML(item.url)}" target="_blank"
+       rel="noopener noreferrer">${escapeHTML(item.title)}</a>
+    <p>${escapeHTML(item.description)}</p>
+    <div class="small">Wikipedia</div>
+   </div>
+  `).join("")}
+ </div>`;
+}
+
+async function searchNow(question){
+ if(!question.trim()) return;
+
+ searchBtn.disabled = true;
+ searchBtn.textContent = "খুঁজছে...";
+ results.innerHTML =
+  '<div class="status">MamuN Search উত্তর ও ওয়েব ফলাফল খুঁজছে...</div>';
+
+ const lang = selectedLang === "auto"
+  ? detectLanguage(question) : selectedLang;
+
+ const [aiResult,webResult] = await Promise.allSettled([
+  getAIAnswer(question),
+  getWebResults(question,lang)
+ ]);
+
+ let html = "";
+
+ if(aiResult.status === "fulfilled"){
+  html += showAnswer(aiResult.value);
  }else{
-  showResults(
-   category==="সব" ? sites : sites.filter(s=>s.category===category),
-   ""
-  );
+  html += `<div class="card">
+   <h2>AI উত্তর</h2>
+   <p>AI সার্ভারে সংযোগ করা যাচ্ছে না। পরে আবার চেষ্টা করুন।</p>
+  </div>`;
  }
+
+ if(webResult.status === "fulfilled"){
+  html += showWebResults(webResult.value);
+ }else{
+  html += `<div class="card">
+   <h2>ওয়েব সার্চ</h2>
+   <p>ওয়েব সার্চ সাময়িকভাবে পাওয়া যাচ্ছে না।</p>
+  </div>`;
+ }
+
+ results.innerHTML = html;
+ searchBtn.disabled = false;
+ searchBtn.textContent = "Search";
 }
 
-showResults(sites,"");
+document.getElementById("searchForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ searchNow(queryInput.value.trim());
+});
 </script>
 </body>
 </html>
